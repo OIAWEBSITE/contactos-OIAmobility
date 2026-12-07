@@ -17,3 +17,7 @@ Sube **index.html, styles.css, script.js y la carpeta assets/** juntos a la raí
 - Validar las direcciones de Teams, la política Microsoft 365 y las responsabilidades actualizadas. Los enlaces abren borradores; nunca envían mensajes automáticamente.
 - Confirmar que el logo proporcionado está autorizado para publicación institucional.
 - El código es una demostración independiente, pendiente de integración en Drupal.
+
+
+## V5 — Corrección de cabecera
+El logo ahora tiene fondo transparente PNG y se integra en el fondo blanco de la cabecera sin rectángulo gris. Se mantiene su relación de aspecto. Reemplaza todos los archivos, incluida la carpeta assets, y elimina la imagen antigua si existe.
