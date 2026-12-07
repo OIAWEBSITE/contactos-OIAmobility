@@ -1,7 +1,7 @@
 // Datos editables del prototipo. Validar la identidad Microsoft Entra de cada usuario antes de publicar.
 const PEOPLE = {
-  valeria: {name:'Valeria Olarte', user:'oiaoutgoing@uniandes.edu.co'},
-  nicole: {name:'Nicole González', user:'oiaoutgoing2@uniandes.edu.co'},
+  valeria: {name:'Valeria Olarte', user:'oiaoutgoing@uniandes.edu.co', email:'oiaoutgoing@uniandes.edu.co'},
+  nicole: {name:'Nicole González', user:'oiaoutgoing2@uniandes.edu.co', email:'oiaoutgoing@uniandes.edu.co', hideUser:true},
   anderson: {name:'Anderson Henao', user:'oiaincoming@uniandes.edu.co'},
   angelica: {name:'Angélica Cuevas', user:'oiaresearchinfo@uniandes.edu.co'},
   flor: {name:'Flor Soto', user:'oiamobilityinfo@uniandes.edu.co'},
@@ -25,12 +25,7 @@ const TOPICS = [
     {label:'Pasantía de investigación entrante',people:['angelica'],desc:'Pasantías de investigación nacionales e internacionales.'},
     {label:'Pasantía de investigación saliente',people:['angelica'],desc:'Pasantías de investigación nacionales e internacionales.'}]},
   {id:'virtual',label:'Movilidad virtual',subtitle:'Programa VMP',email:'oiaresearchinfo@uniandes.edu.co',items:[
-    {label:'Virtual Mobility Program (VMP)',people:['angelica'],desc:'Movilidad virtual para estudiantes entrantes y salientes.'}]},
-  {id:'orientacion',label:'Orientación general',subtitle:'No sé con quién hablar',email:'oiamobilityinfo@uniandes.edu.co',items:[
-    {label:'Información y orientación general',people:['flor'],desc:'Si aún no sabes cuál es tu proceso, contacta el canal de orientación general.'},
-    {label:'Jefatura de Movilidad',people:['yadira'],desc:'Asuntos que requieran atención de la jefatura. Se recomienda confirmar este canal antes de publicarlo.'}]},
-  {id:'cooperacion',label:'Cooperación',subtitle:'Cooperación institucional',email:'oiacooperation@uniandes.edu.co',items:[
-    {label:'Consulta de cooperación',people:['margarita'],desc:'Contacto institucional de cooperación. Confirmar alcance específico de sus funciones.'}]}
+    {label:'Virtual Mobility Program (VMP)',people:['angelica'],desc:'Movilidad virtual para estudiantes entrantes y salientes.'}]}
 ];
 const listEl=document.getElementById('topic-list');
 const selectEl=document.getElementById('subtopic');
@@ -77,8 +72,9 @@ function render(){
   resultEl.append(element('p','result-desc',item.desc));
   item.people.forEach(key=>{
     const person=PEOPLE[key],card=element('div','person'),info=element('div'),actions=element('div','person-actions');
-    info.append(element('h4','',person.name),element('p','',person.user));
-    actions.append(link('Abrir chat de Teams ↗',teamsLink(person.user,item),'action-primary'),link('Redactar en Outlook ↗',emailLink(person.user,item),'action-secondary'));
+    info.append(element('h4','',person.name));
+    if(!person.hideUser)info.append(element('p','',person.user));
+    actions.append(link('Abrir chat de Teams ↗',teamsLink(person.user,item),'action-primary'),link('Redactar en Outlook ↗',emailLink(person.email||active.email,item),'action-secondary'));
     card.append(info,actions);resultEl.append(card);
   });
   const mail=element('div','process-mail');mail.append(element('strong','','Correo del proceso: '));

@@ -1,15 +1,19 @@
-# Directorio de movilidad – Uniandes (prototipo v3)
+# Contactos de Movilidad Académica — versión 4
 
-Sube **los tres archivos** `index.html`, `styles.css` y `script.js` al mismo nivel en tu repositorio GitHub Pages. La página incorpora rutas con `?v=3` para eludir versiones anteriores en caché.
+Prototipo estático para GitHub Pages.
 
-## Qué hace
-- Selecciona tema y tipo de consulta, o muestra errores en rojo cuando falta información.
-- Muestra el contacto y ofrece abrir Teams o redactar en Outlook Web, con texto en borrador.
-- Muestra previsualización del mensaje con botón para copiarlo manualmente si el servicio no respeta la precarga.
+## Publicación
+Sube **index.html, styles.css, script.js y la carpeta assets/** juntos a la raíz del repositorio. En Settings → Pages selecciona Deploy from a branch, `main` y `/ (root)`.
 
-## Importante
-- Los enlaces no envían mensajes automáticamente.
-- Teams necesita un UPN real de Microsoft Entra; un alias de correo no siempre identifica a una persona. Validar cada usuario con TI.
-- Outlook Web requiere sesión iniciada.
-- La distribución de responsabilidades y canales debe aprobarla el equipo antes de publicar.
-- Si el sitio existente sigue mostrando la versión anterior, revisa que **los tres archivos** hayan sido reemplazados en la rama utilizada por Pages; después recarga con Ctrl+Shift+R.
+## Cambios de esta versión
+- Logo entregado por el equipo, imagen completa a proporción natural (`width:auto` / `height:auto` con límite de ancho).
+- Banner grande y CTA «Encontrar mi contacto» eliminados.
+- Eliminadas del selector «Orientación general» y «Cooperación».
+- Nuevo enlace «¿Estás buscando a alguien más?» al directorio «Sobre nosotros» de Uniandes.
+- Nicole: Teams usa `oiaoutgoing2@uniandes.edu.co`, Outlook usa `oiaoutgoing@uniandes.edu.co`. El usuario Teams de Nicole **no se muestra en la interfaz**.
+- Se conserva la elección de subproceso y los mensajes predefinidos.
+
+## Verificaciones antes de producción
+- Validar las direcciones de Teams, la política Microsoft 365 y las responsabilidades actualizadas. Los enlaces abren borradores; nunca envían mensajes automáticamente.
+- Confirmar que el logo proporcionado está autorizado para publicación institucional.
+- El código es una demostración independiente, pendiente de integración en Drupal.
